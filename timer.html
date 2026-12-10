@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="timer.css">
+</head>
+<body>
+    <div class="container">
+        <div class="timer-card">
+            <div class="mode-btn">
+                <button id="pomodoro-btn" class="active"> Pomodoro </button>
+                <button id="break-btn"> Short break</button>
+            </div>
+
+            <div id="time-display">25:00</div>
+
+            <div class="control-btn">
+                <button id="start-btn">Start</button>
+                <button id="reset-btn">Reset</button>
+            </div>
+        </div>
+
+        <div class="todo-card">
+            <h3>Target belajar hari ini</h3>
+            <div class="todo-input-group">
+                <input type="text" id="todo-input" placeholder="Mau ngerjain apa sekarang?">
+                <button id="add-todo-btn">Tambah</button>
+            </div>
+
+            <ul id="todo-list"></ul>
+        </div>
+
+        <script src="script-todo.js"></script>
+    </div>
+</body>
+</html>

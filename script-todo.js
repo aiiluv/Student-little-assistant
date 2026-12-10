@@ -1,83 +1,117 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const taskInput = document.getElementById('task-input');
-    const addTaskBtn = document.getElementById('add-task-btn');
-    const taskList = document.getElementById('task-list');
-    const progressFill = document.querySelector('.progress-fill');
-    const progressNumbers = document.getElementById('progress-numbers');
+const pomodoroBtn = document.getElementById("pomodoro-btn");
+const breakBtn = document.getElementById("break-btn");
+const timeDisplay = document.getElementById("time-display");
+const startBtn = document.getElementById("start-btn");
+const resetBtn = document.getElementById("reset-btn");
 
-    // UPDATE PROGRESS
-    const updateProgress = () => {
-        const totalTasks = taskList.children.length;
-        const completedTasks = document.querySelectorAll('.checkbox:checked').length;
+const todoInput = document.getElementById("todo-input");
+const addTodoBtn = document.getElementById("add-todo-btn");
+const todoList = document.getElementById("todo-list");
 
-        progressNumbers.textContent = `${completedTasks} / ${totalTasks}`;
+let timer;
+let isRunning = false;
+let currentMode = "pomodoro";
 
-        const percentage = totalTasks === 0 
-            ? 0 
-            : (completedTasks / totalTasks) * 100;
+let timeLeft = 25 * 60;
 
-        progressFill.style.width = percentage + "%";
-    };
+// Update tampilan waktu
+function updateDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
 
-    // ADD TASK
-    const addTask = (event) => {
-        if (event) event.preventDefault();
+    timeDisplay.textContent =
+        `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
 
-        const taskText = taskInput.value.trim();
-        if (!taskText) return;
+// Ganti mode
+function setMode(mode) {
+    clearInterval(timer);
+    isRunning = false;
+    startBtn.textContent = "Start";
 
-        const li = document.createElement('li');
+    currentMode = mode;
 
-        li.innerHTML = `
-            <div class="task-left">
-                <input type="checkbox" class="checkbox">
-                <span class="task-text">${taskText}</span>
-            </div>
-            <div class="task-actions">
-                <button class="edit-btn">✏️</button>
-                <button class="delete-btn">❌</button>
-            </div>
-        `;
+    if (mode === "pomodoro") {
+        timeLeft = 25 * 60;
+        pomodoroBtn.classList.add("active");
+        breakBtn.classList.remove("active");
+    } else {
+        timeLeft = 5 * 60;
+        breakBtn.classList.add("active");
+        pomodoroBtn.classList.remove("active");
+    }
 
-        const checkbox = li.querySelector('.checkbox');
-        const textSpan = li.querySelector('.task-text');
-        const deleteBtn = li.querySelector('.delete-btn');
-        const editBtn = li.querySelector('.edit-btn');
+    updateDisplay();
+}
 
-        // Checklist
-        checkbox.addEventListener('change', () => {
-            textSpan.classList.toggle('completed');
-            updateProgress();
-        });
-
-        // Delete
-        deleteBtn.addEventListener('click', () => {
-            li.remove();
-            updateProgress();
-        });
-
-        // Edit
-        editBtn.addEventListener('click', () => {
-            const newText = prompt("Edit task:", textSpan.textContent);
-            if (newText !== null && newText.trim() !== "") {
-                textSpan.textContent = newText.trim();
+// Start / Pause timer
+startBtn.addEventListener("click", () => {
+    if (!isRunning) {
+        timer = setInterval(() => {
+            if (timeLeft > 0) {
+                timeLeft--;
+                updateDisplay();
+            } else {
+                clearInterval(timer);
+                isRunning = false;
+                startBtn.textContent = "Start";
+                alert(currentMode === "pomodoro"
+                    ? "Pomodoro selesai! Saatnya istirahat 🎉"
+                    : "Waktu istirahat selesai! Yuk lanjut belajar 📚");
             }
-        });
+        }, 1000);
 
-        taskList.appendChild(li);
-        taskInput.value = '';
+        isRunning = true;
+        startBtn.textContent = "Pause";
+    } else {
+        clearInterval(timer);
+        isRunning = false;
+        startBtn.textContent = "Start";
+    }
+});
 
-        updateProgress();
-    };
+// Reset timer
+resetBtn.addEventListener("click", () => {
+    setMode(currentMode);
+});
 
-    addTaskBtn.addEventListener('click', addTask);
+// Event tombol mode
+pomodoroBtn.addEventListener("click", () => {
+    setMode("pomodoro");
+});
 
-    taskInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            addTask(e);
-        }
+breakBtn.addEventListener("click", () => {
+    setMode("break");
+});
+
+// Tambah todo
+addTodoBtn.addEventListener("click", () => {
+    const text = todoInput.value.trim();
+
+    if (text === "") return;
+
+    const li = document.createElement("li");
+    li.textContent = text;
+
+    // Tandai selesai
+    li.addEventListener("click", () => {
+        li.classList.toggle("done");
     });
 
-    // Initial progress state
-    updateProgress();
+    // Tombol hapus
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "❌";
+
+    deleteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        li.remove();
+    });
+
+    li.appendChild(deleteBtn);
+    todoList.appendChild(li);
+
+    todoInput.value = "";
 });
+
+// Tampilkan waktu awal
+updateDisplay();
