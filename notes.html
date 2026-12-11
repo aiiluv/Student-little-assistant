@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LSA Dashbooard</title>
     <link rel="stylesheet" href="assets/styles/style.css">
+    <link rel="stylesheet" href="assets/styles/notes.css">
 </head>
 <body class="dashboard-body">
     <aside class="sidebar">
@@ -42,11 +43,47 @@
          </nav>
     </aside>
 
-    <main class="main-content bg-pattern">
-        <div class="dashboard-container">
+    <main class="main-content bg-pattern notes-layout">
+        <!-- Kolom kiri ; header + pinned notes -->
+        <section class="notes-left">
+            <div class="notes">
+                <div class="page-title">
+                    <img src="assets/title/title-notes.png">
+                </div>
+            </div>
 
-        </div>
+            <!-- kartu pinned -->
+            <div class="pinned-card">
+                <div class="pinned-pill">pinned</div>
+                <div class="pinned-list" id="pinnedList"></div>
+            </div>
+         </section>
+
+        kolom kanan ; new notes + daftar catatan
+        <section class="notes-right">
+            <button type="button" class="new-note-bar" id="openNewBtn">
+                <span class="new-note-text">New notes</span>
+                <span class="plus circle">+</span>
+            </button>
+
+            <div class="notes-list" id="notesList"></div>
+        </section>
     </main>
+
+    <!-- Buat pop-up! -->
+    <div class="modal-backdrop" id="noteModal" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="noteTitleInput">
+            <input type="text" id="noteTitleInput" class="modal-title-input" placeholder="Title for this cutie note?" />
+            <textarea id="noteBodyInput" class="modal-body-input" placeholder="Write your notes here~ ✨"></textarea>
+    
+            <div class="modal-actions">
+                <button type="button" class="btn-modal btn-cancel" id="cancelNoteBtn">cancel</button>
+                <button type="button" class="btn-modal btn-save" id="saveNoteBtn">save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/scripts/notes.js"></script>
     
 </body>
 </html>
