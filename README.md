@@ -2,6 +2,8 @@
 
 A multi-page student productivity web dashboard
 
+!!Mobile responsiveness: maybe in a future update!!
+
 ## Features
 
 * **Sidebar Navigation**: with 5 pages (`Pomodoro`, `Notes`, `Todo-list`, `Calculator`, and `Tips`).
