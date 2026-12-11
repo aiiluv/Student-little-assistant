@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LSA Dashbooard</title>
     <link rel="stylesheet" href="assets/styles/style.css">
+    <link rel="stylesheet" href="assets/styles/pomodoro.css">
 </head>
+
 <body class="dashboard-body">
     <aside class="sidebar">
         <!-- logo dibagian atas sidebar -->
-         <a href="index.html" class="sidebar-logo" title="pergi ke home">
+        <a href="index.html" class="sidebar-logo" title="pergi ke home">
             <img src="assets/title/LSA pink-title.png" alt="">
-         </a>
+        </a>
 
         <!-- semua daftar fitur -->
-         <nav class="sidebar-nav" aria-label="Menu utama">
+        <nav class="sidebar-nav" aria-label="Menu utama">
             <a href="pomodoro.html" class="nav-item" title="pomodoro">
                 <img src="assets/img/pomodoro-icon.png">
                 <span class="nav-label">Pomodoro</span>
@@ -39,12 +42,68 @@
                 <img src="assets/img/tips-icon.png">
                 <span class="nav-label">Tips</span>
             </a>
-         </nav>
+        </nav>
     </aside>
 
-    <main class="main-content bg-pattern pomodoro-layout">
+    <main class="main-content bg-pattern pomo-layout">
+        <!-- Kolom kiri : Judul + gambar gemek -->
+        <section class="pomo-left">
+            <div class="pomo-header">
+                <div class="page-title">
+                    <img src="assets/title/title-pomodoro.png">
+                </div>
+            </div>
 
+            <div class="cute-mascot-card" id="mascotTrigger" role="button" tabindex="0" title="klik aku!">
+                <img src="assets/img/cute-frog.png" class="mascot-img" id="mascotImg">
+                <p class="mascot-speech" id="mascotSpeech">Ganbatteee~ ✨</p>
+            </div>
+        </section>
+
+        <!-- kolom kanan ; kartu pomodoro -->
+        <section class="pomo-right">
+            <div class="pomodoro-card">
+                <!-- Pilihan Mode -->
+                <div class="mode-tabs" role="tablist" aria-label="Mode Pomodoro">
+                    <button type="button" class="mode-btn is-active" data-mode="focus" id="tabFocus">Focus 25m</button>
+                    <button type="button" class="mode-btn" data-mode="short" id="tabShort">Short Break 5m</button>
+                    <button type="button" class="mode-btn" data-mode="long" id="tabLong">Long Break 15m</button>
+                </div>
+
+                <!-- Layar Kuning Timer -->
+                <div class="timer-banner">
+                    <div class="timer-clock" id="timerClock">25:00</div>
+                    <div class="timer-meta">
+                        <span class="timer-mode-label" id="timerModeLabel">focus time</span>
+                        <span class="timer-sessions" id="timerSessions">0 sessions done</span>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Waktu Bebas (Menit) -->
+                <div class="custom-time-box">
+                    <label for="customMinutesInput" class="custom-time-label">Set minutes (1–180):</label>
+                    <div class="custom-time-controls">
+                        <input type="number" id="customMinutesInput" class="custom-minutes-input" min="1" max="180"
+                            value="25" />
+                        <button type="button" class="apply-time-btn" id="applyTimeBtn">set time</button>
+                        <button type="button" class="reset-sessions-btn" id="resetSessionsBtn"
+                            title="Reset jumlah sesi">
+                            reset sesi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tombol Kontrol -->
+                <div class="timer-controls">
+                    <button type="button" class="ctrl-btn ctrl-start" id="toggleTimerBtn">start</button>
+                    <button type="button" class="ctrl-btn ctrl-reset" id="resetTimerBtn">reset</button>
+                    <button type="button" class="ctrl-btn ctrl-skip" id="skipTimerBtn">skip</button>
+                </div>
+            </div>
+        </section>
     </main>
-    
+
+    <script src="assets/scripts/pomodoro.js"></script>
 </body>
+
 </html>
