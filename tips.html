@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LSA Dashbooard</title>
     <link rel="stylesheet" href="assets/styles/style.css">
+    <link rel="stylesheet" href="assets/styles/tips.css">
 </head>
+
 <body class="dashboard-body">
     <aside class="sidebar">
         <!-- logo dibagian atas sidebar -->
-         <a href="index.html" class="sidebar-logo" title="pergi ke home">
+        <a href="index.html" class="sidebar-logo" title="pergi ke home">
             <img src="assets/title/LSA pink-title.png" alt="">
-         </a>
+        </a>
 
         <!-- semua daftar fitur -->
-         <nav class="sidebar-nav" aria-label="Menu utama">
+        <nav class="sidebar-nav" aria-label="Menu utama">
             <a href="pomodoro.html" class="nav-item" title="pomodoro">
                 <img src="assets/img/pomodoro-icon.png">
                 <span class="nav-label">Pomodoro</span>
@@ -39,14 +42,115 @@
                 <img src="assets/img/tips-icon.png">
                 <span class="nav-label">Tips</span>
             </a>
-         </nav>
+        </nav>
     </aside>
 
-    <main class="main-content bg-pattern">
-        <div class="dashboard-container">
+    <main class="main-content bg-pattern tips-layout">
+        <!-- Kolom kiri : Judul + gambar gemek -->
+        <section class="tips-left">
+            <div class="tips-header">
+                <div class="page-title">
+                    <img src="assets/title/title-tips.png">
+                </div>
+            </div>
 
-        </div>
+            <div class="cute-mascot-card" id="mascotTrigger" role="button" tabindex="0" title="klik aku!">
+                <img src="assets/img/cute-frog.png" class="mascot-img" id="mascotImg">
+                <p class="mascot-speech" id="mascotSpeech">Ganbatteee~ ✨</p>
+            </div>
+        </section>
+
+        <!-- KOLOM KANAN ATAS: 5 Study Tips & Tricks -->
+        <section class="tips-right">
+            <div class="tips-card">
+                <!-- Banner Kuning -->
+                <div class="tips-banner">
+                    <div class="tips-banner-title">5 Study Tips &amp; Tricks</div>
+                    <div class="tips-banner-sub">level up your focus &amp; memory ✨</div>
+                </div>
+
+                <!-- Daftar 5 Tips -->
+                <div class="tips-list">
+                    <article class="tip-item">
+                        <span class="tip-number">1</span>
+                        <div class="tip-content">
+                            <h2 class="tip-title">Use the Pomodoro Technique</h2>
+                            <p class="tip-desc">
+                                Study in focused 25-minute bursts followed by a 5-minute break. Short intervals prevent
+                                burnout and keep your brain fresh.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="tip-item">
+                        <span class="tip-number">2</span>
+                        <div class="tip-content">
+                            <h2 class="tip-title">Practice Active Recall</h2>
+                            <p class="tip-desc">
+                                Close your notebook and quiz yourself on what you just read instead of passively
+                                re-reading. Testing your memory strengthens retention.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="tip-item">
+                        <span class="tip-number">3</span>
+                        <div class="tip-content">
+                            <h2 class="tip-title">Try the Feynman Technique</h2>
+                            <p class="tip-desc">
+                                Explain a tricky concept out loud in simple, everyday words as if teaching a friend. Any
+                                part you stumble on shows what to review next.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="tip-item">
+                        <span class="tip-number">4</span>
+                        <div class="tip-content">
+                            <h2 class="tip-title">Space Out Your Study Sessions</h2>
+                            <p class="tip-desc">
+                                Review notes across multiple days—day 1, day 3, and day 7—instead of cramming the night
+                                before. Spaced repetition locks info into long-term memory.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="tip-item">
+                        <span class="tip-number">5</span>
+                        <div class="tip-content">
+                            <h2 class="tip-title">Create a Distraction-Free Study Zone</h2>
+                            <p class="tip-desc">
+                                Put your phone on silent in another room, keep water nearby, and break big assignments
+                                into tiny checklists before you begin.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
     </main>
-    
+
+    <script>
+        const mascotTrigger = document.getElementById('mascotTrigger');
+        const mascotSpeech = document.getElementById('mascotSpeech');
+        const phrases = [
+            'Study smart, cutie~ ✨',
+            'Little progress is still progress! 🌸',
+            'Drink some water & stretch~ 🥤',
+            'You are doing amazing! 💖',
+            'One step at a time~ 💪'
+        ];
+
+        if (mascotTrigger && mascotSpeech) {
+            mascotTrigger.addEventListener('click', () => {
+                mascotTrigger.classList.remove('squish');
+                void mascotTrigger.offsetWidth;
+                mascotTrigger.classList.add('squish');
+                mascotSpeech.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+            });
+        }
+    </script>
 </body>
+
 </html>
