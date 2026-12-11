@@ -1,0 +1,269 @@
+.calc-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 24px 32px;
+}
+
+/* === KOLOM KIRI: Judul + History Dashed === */
+.calc-left {
+  flex: 0 0 320px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.calc-header,
+.page-title {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.page-title img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Kotak History Dashed Pink */
+.history-card {
+  width: 100%;
+  min-height: 360px;
+  max-height: 430px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 4px dashed #ff85cf;
+  border-radius: 26px;
+  padding: 18px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-pill {
+  background-color: #ff69b4;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 2.4rem;
+  padding: 5px 18px;
+  border-radius: 999px;
+  flex: 1;
+}
+
+.clear-history-btn {
+  border: none;
+  background-color: #ffe0f0;
+  color: #d63384;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 2.4rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15 ease;
+}
+
+.clear-history-btn:hover {
+  background-color: #ffb8dc;
+  transform: translateY(-1px);
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-item {
+  background-color: #ffffff;
+  border: 3px solid #6bd6cc;
+  border-radius: 16px;
+  padding: 10px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.history-item:hover {
+  transform: translateX(3px);
+  background-color: #f2fcfb;
+}
+
+.history-expr {
+  font-size: 2rem;
+  color: #777777;
+}
+
+.history-ans {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #1f1f1f;
+}
+
+.history-empty {
+  color: #b87a9c;
+  font-size: 2rem;
+  font-style: italic;
+  text-align: center;
+  padding: 28px 8px;
+}
+
+/* === KOLOM KANAN: KARTU KALKULATOR === */
+.calc-right {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.calculator-card {
+  width: 100%;
+  max-width: 520px;
+  background-color: #ffffff;
+  border: 6px solid #6bd6cc;
+  border-radius: 32px;
+  padding: 24px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Layar Kuning Banner */
+.calc-display {
+  background-color: #fff099;
+  border: 4px solid #f7a600;
+  border-radius: 20px;
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 104px;
+  overflow: hidden;
+}
+
+.calc-expression {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: #8a6400;
+  min-height: 18px;
+  word-break: break-all;
+  text-align: right;
+}
+
+.calc-result {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #1f1f1f;
+  margin-top: 6px;
+  word-break: break-all;
+  text-align: right;
+}
+
+/* Grid Tombol */
+.calc-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.key-btn {
+  border: 3px solid #bcece7;
+  background-color: #f4fcfb;
+  color: #1f1f1f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.35rem;
+  font-weight: bold;
+  padding: 16px 10px;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #bcece7;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+}
+
+.key-btn:hover {
+  background-color: #e2f7f5;
+}
+
+.key-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #bcece7;
+}
+
+/* Tombol Operator (+, -, ×, ÷) */
+.key-op {
+  background-color: #ffe3f1;
+  border-color: #ff99cc;
+  color: #d63384;
+  box-shadow: 0 4px 0 #ff99cc;
+}
+
+.key-op:hover {
+  background-color: #ffd1e8;
+}
+
+/* Tombol Fungsi (DEL, %) */
+.key-func {
+  background-color: #fff4b8;
+  border-color: #f7c244;
+  color: #8a5a00;
+  box-shadow: 0 4px 0 #f7c244;
+}
+
+.key-func:hover {
+  background-color: #ffeb85;
+}
+
+/* Tombol AC */
+.key-clear {
+  background-color: #ff69b4;
+  border-color: #e04896;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #e04896;
+}
+
+.key-clear:hover {
+  background-color: #ff52a8;
+}
+
+/* Tombol 0 melebar 2 kolom */
+.key-zero {
+  grid-column: span 2;
+}
+
+/* Tombol = */
+.key-equals {
+  background-color: #6bd6cc;
+  border-color: #46b5aa;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #46b5aa;
+}
+
+.key-equals:hover {
+  background-color: #58c7bc;
+}
