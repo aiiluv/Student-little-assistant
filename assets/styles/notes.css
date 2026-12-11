@@ -1,0 +1,299 @@
+.notes-layout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 24px 32px;
+}
+
+/* === KOLOM KIRI: Judul + Kotak Pinned Dashed === */
+.notes-left {
+  flex: 0 0 320px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.notes-header,
+.page-title {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.page-title img {
+  width: 270px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Kotak Pinned bergaya dashed seperti kolom kiri todo-list */
+.pinned-card {
+  width: 100%;
+  min-height: 340px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 4px dashed #ff85cf;
+  border-radius: 26px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pinned-pill {
+  background-color: #ff69b4;
+  color: #ffffff;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  padding: 5px 18px;
+  border-radius: 999px;
+  width: 82%;
+}
+
+.pinned-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pinned-empty {
+  color: #b87a9c;
+  font-size: 0.88rem;
+  font-style: italic;
+  text-align: center;
+  padding: 24px 8px;
+}
+
+/* === KOLOM KANAN: New Notes Kuning + Daftar Catatan === */
+.notes-right {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Tombol New notes warna kuning seperti banner progress */
+.new-note-bar {
+  width: 100%;
+  background-color: #fff099;
+  border: 4px solid #f7a600;
+  border-radius: 20px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.new-note-bar:hover {
+  transform: translateY(-2px);
+  background-color: #ffeb7a;
+}
+
+.new-note-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  font-weight: bold;
+  color: #1f1f1f;
+}
+
+.plus-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #ff69b4;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* Daftar Kartu Catatan (Title) */
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.note-card {
+  width: 100%;
+  background-color: #ffffff;
+  border: 5px solid #6bd6cc;
+  border-radius: 22px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 6px 14px rgba(107, 214, 204, 0.28);
+}
+
+.note-card-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #1f1f1f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pinned-list .note-card {
+  padding: 10px 14px;
+  border-width: 4px;
+  border-radius: 18px;
+}
+
+.pinned-list .note-card-title {
+  font-size: 1.02rem;
+}
+
+.note-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-action-btn {
+  border: none;
+  background-color: #f2f5f5;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.icon-action-btn:hover {
+  background-color: #ffe0f0;
+}
+
+.icon-action-btn.is-pinned {
+  background-color: #ffd1e8;
+}
+
+/* === MODAL POPUP === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-card {
+  width: min(560px, 92vw);
+  min-height: 360px;
+  background-color: #e2f7f5;
+  border-radius: 22px;
+  padding: 28px 30px 22px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: modalPopIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-title-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid #2b2b2b;
+  background: transparent;
+  padding: 6px 4px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.45rem;
+  color: #1f1f1f;
+  outline: none;
+}
+
+.modal-title-input::placeholder {
+  color: #333333;
+  text-decoration: underline;
+}
+
+.modal-body-input {
+  flex: 1;
+  width: 100%;
+  min-height: 190px;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-family: sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2b2b2b;
+  outline: none;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn-modal {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 26px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.35);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-modal:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.btn-cancel {
+  background-color: #ff77bc;
+}
+
+.btn-save {
+  background-color: #ff5cb0;
+}
