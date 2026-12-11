@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSA</title>
+    <link rel="stylesheet" href="assets/styles/opening.css">
+</head>
+<body class="bg-pattern opening-screen">
+    <div class="logo-wrapper" id="logo-trigger" role="button" tabindex="0" aria-label="Buka Dashboard">
+        <img src="assets/title/LSA-title.png" class="logo-img">
+        <span class="click-hint">Click to open dashboard ✨</span>
+    </div>
+    
+    <script>
+        const logoTrigger = document.getElementById('logo-trigger');
+        let isTransitioning = false;
+
+        function goToDashboard(e) {
+            if (e) e.preventDefault();
+            if (isTransitioning) return;
+            isTransitioning = true;
+
+            logoTrigger.classList.add('is-opening');
+
+            // tunggu animasi zoom selesai baru pindah halaman
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 900);
+        }
+
+        logoTrigger.addEventListener('click', goToDashboard);
+
+        //dukung navigasi keyboard (Spasi)
+        logoTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                goToDashboard();
+            }
+    });
+    </script>
+</body>
+</html>

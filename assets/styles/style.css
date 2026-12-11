@@ -1,0 +1,7 @@
+
+.bg-pattern {
+    background-image: url('../img/Bg-pattern.png');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: repeat-y;
+}
