@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LSA Dashbooard</title>
+    <link rel="stylesheet" href="assets/styles/style.css">
+</head>
+<body class="dashboard-body">
+    <aside class="sidebar">
+        <!-- logo dibagian atas sidebar -->
+         <a href="home.html" class="sidebar-logo" title="pergi ke home">
+            <img src="assets/title/LSA pink-title.png" alt="">
+         </a>
+
+        <!-- semua daftar fitur -->
+         <nav class="sidebar-nav" aria-label="Menu utama">
+            <a href="pomodoro.html" class="nav-item" title="pomodoro">
+                <img src="assets/img/pomodoro-icon.png">
+                <span class="nav-label">Pomodoro</span>
+            </a>
+
+            <a href="notes.html" class="nav-item" title="notes">
+                <img src="assets/img/notes-icon.png">
+                <span class="nav-label">Notes</span>
+            </a>
+
+            <a href="todolist.html" class="nav-item" title="todolist">
+                <img src="assets/img/todo-icon.png">
+                <span class="nav-label">Todo-list</span>
+            </a>
+
+            <a href="calculator.html" class="nav-item" title="calculator">
+                <img src="assets/img/calculator-icon.png">
+                <span class="nav-label">Calculator</span>
+            </a>
+
+            <a href="tips.html" class="nav-item" title="tips">
+                <img src="assets/img/tips-icon.png">
+                <span class="nav-label">Tips</span>
+            </a>
+         </nav>
+    </aside>
+
+    <main class="main-content bg-pattern todo-layout">
+        <!-- Kolom kiri : Judul + gambar gemek -->
+        <section class="todo-left">
+            <div class="todo-header">
+                <div class="page-title">
+                    <img src="assets/title/title-todo.png">
+                </div>
+            </div>
+
+            <div class="cute-mascot-card" id="mascotTrigger" role="button" tabindex="0" title="klik aku!">
+                <img src="assets/title/LSA-title.png" class="mascot-img" id="mascotImg">
+                <p class="mascot-speech" id="mascotSpeech">Ganbatteee~ ✨</p>
+            </div>
+        </section>
+
+        <!-- kolom kanan : kartu progess dan daftar tugas -->
+        <section class="todo-right">
+            <div class="tracker-card">
+                <!-- Banner Kuning Progress -->
+                <div class="progress-banner">
+                    <div class="progress-count" id="progressCount">0 / 0</div>
+                    <div class="progress-message">
+                        <span class="msg-top">progress</span>
+                        <span class="msg-bottom" id="progressMotivation">keep it up!</span>
+                    </div>
+                </div>
+                
+                <!-- Form Tambah Tugas -->
+                <form class="add-task-form" id="addTaskForm">
+                    <input type="text" id="newTaskInput" placeholder="Tulis tugas baru di sini..." required />
+                    <button type="submit">+ Tambah</button>
+                </form>
+                
+                <!-- Daftar Checkbox + Edit & Delete -->
+                <ul class="todo-list" id="todoList"></ul>
+            </div>
+
+        </section>
+    </main>
+    
+</body>
+</html>
