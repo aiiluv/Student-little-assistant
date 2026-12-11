@@ -16,7 +16,7 @@
         <!-- semua daftar fitur -->
          <nav class="sidebar-nav" aria-label="Menu utama">
             <a href="pomodoro.html" class="nav-item" title="pomodoro">
-                <img src="assets/img/pomodoro-icon.png">
+                <img src="assets/img/calculator-icon.png">
                 <span class="nav-label">Pomodoro</span>
             </a>
 
@@ -42,11 +42,63 @@
          </nav>
     </aside>
 
-    <main class="main-content bg-pattern">
-        <div class="dashboard-container">
+    <main class="main-content bg-pattern calc-layout">
+        <!-- Kolom kiri ; judul + kotak history -->
+        <section class="calc-left">
+            <div class="calculator">
+                <div class="page-title">
+                    <img src="assets/title/title-calculator.png">
+                </div>
+            </div>
 
-        </div>
+            <div class="history-list">
+                <div class="history-header">
+                    <span class="history-pill">history</span>
+                    <button type="button" class="clear-history-btn" id="clearHistoryBtn" title="Hapus semua riwayat">clear</button>
+                </div>
+                <ul class="history-list" id="historyList"></ul>
+            </div>
+        </section>
+
+        <!-- kolom kanan ; kalkulator utama -->
+        <section class="calc-right">
+            <div class="calculator-card">
+                <div class="calc-display">
+                    <div class="calc-expression" id="calcExpression">0</div>
+                    <div class="calc-result" id="calcResult">0</div>
+                </div>
+
+                <!-- Tombol - tombol -->
+                <div class="calc-keypad" id="calcKeypad">
+                    <button type="button" class="key-btn key-clear" data-action="clear">AC</button>
+                    <button type="button" class="key-btn key-func" data-action="delete">DEL</button>
+                    <button type="button" class="key-btn key-func" data-value="%">%</button>
+                    <button type="button" class="key-btn key-op" data-value="/">÷</button>
+
+                    <button type="button" class="key-btn" data-value="7">7</button>
+                    <button type="button" class="key-btn" data-value="8">8</button>
+                    <button type="button" class="key-btn" data-value="9">9</button>
+                    <button type="button" class="key-btn key-op" data-value="*">x</button>
+
+                    <button type="button" class="key-btn" data-value="4">4</button>
+                    <button type="button" class="key-btn" data-value="5">5</button>
+                    <button type="button" class="key-btn" data-value="6">6</button>
+                    <button type="button" class="key-btn key-op" data-value="-">-</button>
+
+                    <button type="button" class="key-btn" data-value="1">1</button>
+                    <button type="button" class="key-btn" data-value="2">2</button>
+                    <button type="button" class="key-btn" data-value="3">3</button>
+                    <button type="button" class="key-btn key-op" data-value="+">+</button>
+
+                    <button type="button" class="key-btn key-zero" data-value="0">0</button>
+                    <button type="button" class="key-btn" data-value=".">.</button>
+                    <button type="button" class="key-btn key-equals" data-action="equals">=</button>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <script src="assets/scripts/calculator.js"></script>
     
 </body>
 </html>
